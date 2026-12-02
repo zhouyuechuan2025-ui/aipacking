@@ -37,9 +37,9 @@ describe('public README evidence', () => {
     }
   });
 
-  it('keeps the approved business WeChat and QR code together at the end', () => {
+  it('keeps the Feishu contact line and QR code together at the end', () => {
     const lines = read('README.md').toString('utf8').trimEnd().split(/\r?\n/).filter(Boolean);
-    expect(lines.at(-2)).toBe('感兴趣的朋友欢迎咨询业务微信：nanaya093');
-    expect(lines.at(-1)).toBe('<img src="docs/assets/contact/nana-wechat-qr.jpg" alt="Nana 业务微信二维码" width="320">');
+    expect(lines.at(-2)).toBe('感兴趣的朋友，欢迎用飞书扫码添加 Nana，咨询合作或课程。');
+    expect(lines.at(-1)).toBe('<img src="docs/assets/contact/nana-feishu-qr.png" alt="Nana 飞书联系人二维码" width="320">');
   });
 });

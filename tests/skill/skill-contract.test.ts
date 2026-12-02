@@ -1,4 +1,4 @@
-import {existsSync, readFileSync, statSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 import {SEMANTIC_STRUCTURES} from '../../packages/core/src/template-contracts';
 
@@ -87,10 +87,11 @@ describe('public Skill contract', () => {
     expect(readme).not.toContain('烧录字幕');
   });
 
-  it('shows the authorized business WeChat QR code after the contact line', () => {
-    const qrPath = 'docs/assets/contact/nana-wechat-qr.jpg';
-    expect(readme).toMatch(/感兴趣的朋友欢迎咨询业务微信：nanaya093\s+<img src="docs\/assets\/contact\/nana-wechat-qr\.jpg" alt="Nana 业务微信二维码" width="320">/);
-    expect(existsSync(qrPath)).toBe(true);
-    expect(statSync(qrPath).size).toBeGreaterThan(100_000);
+  it('shows a valid PNG for the Feishu contact QR code', () => {
+    const qrPath = 'docs/assets/contact/nana-feishu-qr.png';
+    expect(readme).toContain(`<img src="${qrPath}" alt="Nana 飞书联系人二维码" width="320">`);
+    const qr = readFileSync(qrPath);
+    expect(qr.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(qr.readUInt32BE(16)).toBeGreaterThanOrEqual(320);
   });
 });
